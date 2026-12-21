@@ -1,0 +1,56 @@
+{
+  "recorded": "2026-12-21T04:08:49.318399+00:00",
+  "note": "Local protocol record before held predictions. No external timestamp. Text hashes use LF.",
+  "algorithm": "Papyrus Front 0.1.0, 5.07 voxels per cell, overhang enabled. Report geometry alone and the unscaled expected signed residual with four views.",
+  "checkpoint": "EMA step 5400 of 6000, selected for highest full hidden-region score with the mean correction on 12 no-overhang validation crops across 20 periodic checkpoints. Exploratory postprocessing comparisons were made on development and validation.",
+  "train": [
+    23,
+    25,
+    27,
+    29,
+    31,
+    33,
+    35,
+    37,
+    39,
+    40,
+    47,
+    48,
+    49,
+    50
+  ],
+  "validation": [
+    51,
+    52
+  ],
+  "development": {
+    "windings": [
+      56,
+      57
+    ],
+    "cases": 33
+  },
+  "held": {
+    "windings": [
+      58,
+      59
+    ],
+    "cases": 47
+  },
+  "benchmark": "nestorvfx/RectoLocalScrollSolvers@54435f432b755469c4214105037507f667dd18f9",
+  "subset_sha256_lf": "600be798535c47484b4af24cf84fa8adefbd3fca8f3cf1c7f3719dc10770fba3",
+  "metric": "Use upstream score_surface on CPU and summary for every case. Mean of case scores times 100. Failure when reported wrong_sheet exceeds 0.10. Use per-case spacing. Compare against all nine published ways including GF4CmedK. Report reserved windings separately.",
+  "transfer": "PHerc.0211, 0841, 1447. Public meshes as consistency references only. Three masks per mesh. Compare to thin plate and geometry. Report coverage and shares strictly under 2 and 6 voxels including misses in denominator.",
+  "files_sha256": {
+    "experiments/predict.py": "1c7dc23ff8732ad14692fc309f95914a9f8f6fcb80c76c7c75c68f84b2890978",
+    "papyrus_front/_geometry.py": "d714f35d2554844ae42f47aa0d5c3450589efc6aa89c0e625b9d430daa21474d",
+    "papyrus_front/build.py": "6a42a5b696dce0e44967b019a74b0decbe4a68962be40034d319ef2d12ad4be0",
+    "papyrus_front/correction.py": "4b7e0d3798bbb5faf8e588f4fe744419ccb1ba5a56feee917cc0cdb1e3f0f246",
+    "papyrus_front/field.py": "333265eb80afc57a864546a553192cb159bdd43d729b3e3d183232fcfb3370cf",
+    "papyrus_front/front.safetensors": "e68c4c444a2dfbfaeb67045b023dd8ed13353e2ec292bd6791adb52672d48a63",
+    "papyrus_front/model.py": "741ec07c2ad257eb035480270f02517265391d994d165878d1f12bb3c7926e7f",
+    "papyrus_front/native.rs": "fc80d4b8d500508fde35a08fdee7c10f5e82206e4d916f46e0166845c01720c8",
+    "papyrus_front/open_data.py": "90d97237b3dc4fa7c7724b24fcd51c85d2fb818af6b585a3e24727180b0697b3",
+    "papyrus_front/trace.py": "2efd4b115b95a08fafdf001910b861153fb1ed09d7f030a09c72634f6e3efb8a"
+  }
+}

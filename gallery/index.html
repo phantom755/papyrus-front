@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Papyrus Front · Surface comparisons</title>
+<style>
+*{box-sizing:border-box}
+:root{font:16px/1.45 system-ui,sans-serif;color:#f2f6f4;background:#08171e;--muted:#b0c4cb;--rule:#34515f;--teal:#46e2d7;--gold:#ffd16b}
+body{margin:0 auto;max-width:1510px;padding:20px clamp(12px,3vw,48px) 36px}
+header,.bar,.row,nav,.methods,.mode{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+header,.row,nav{justify-content:space-between}
+header{border-bottom:1px solid var(--rule);padding-bottom:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+h1{font-size:22px;font-weight:660;letter-spacing:-.04em;margin:0}
+.kicker,.tag{letter-spacing:.12em;text-transform:uppercase;font:600 11px/1.45 ui-monospace,Consolas,monospace;letter-spacing:.12em;color:var(--teal)}
+h2{font-size:clamp(21px,2.1vw,32px);letter-spacing:-.025em;margin:0;font-weight:600}
+h3{font-size:15px;margin:0;font-weight:600}
+button,select{color:inherit;background:#102630;border:1px solid #426171;border-radius:6px;padding:7px 12px;font:inherit;font-size:14px;min-height:36px;cursor:pointer}
+button:hover,select:hover,button[aria-pressed=true]{background:#1b414d;border-color:#5ac5be}
+select{max-width:100%}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+nav{margin:18px 0 12px}
+.bar{gap:7px}
+.mode{gap:4px}
+.small,details,footer{font-size:14px;color:var(--muted)}
+#site{font-weight:600}
+a{color:var(--teal);text-underline-offset:4px}
+#static{font-size:14px}
+#meta{margin-top:4px}
+.controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 0 14px}
+.tool{display:flex;align-items:center;gap:6px;font-size:14px}
+input{accent-color:var(--teal)}
+input[type=range]{width:110px}
+#amount{width:40px;font:14px ui-monospace,monospace}
+.columns,.methods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.method{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#102630;border-top:3px solid var(--color);padding:10px 12px;border-radius:5px 5px 0 0;flex-wrap:wrap}
+.method select{font-size:17px;font-weight:600;color:var(--color);max-width:100%}
+.method span{font-size:13px;color:#c5d4d7}
+.line{padding:10px 0 6px;gap:6px}
+.line span{font:13px ui-monospace,Consolas,monospace;color:var(--muted)}
+canvas{display:block;width:100%;height:clamp(235px,38vh,550px);background:#030a0d;cursor:grab;touch-action:none;border:1px solid #263f4c;border-radius:3px}
+canvas.drag{cursor:grabbing}
+#xy canvas{height:auto;aspect-ratio:1.6}
+#study[data-mode=xy] #face,#study[data-mode=uv] #xy{display:none}
+#study[data-mode=uv] #face canvas{height:clamp(420px,65vh,800px)}
+.key{display:inline-block;color:var(--gold)}
+#status{font-size:14px;margin:13px 0;color:var(--muted)}
+#status[data-error=true]{color:#ffafa2}
+details{margin-top:14px;padding:14px 0;border-top:1px solid var(--rule)}
+summary{cursor:pointer;color:#dbe8eb}
+p{max-width:100ch}
+footer{border-top:1px solid var(--rule);padding-top:14px}
+@media(max-width:720px){
+ body{padding-top:12px}
+ .method{padding:6px}
+ .method select{font-size:13px;padding:5px;width:100%}
+ .method span{display:none}
+ .columns,.methods{gap:6px}
+ .line span{font-size:11px}
+ .line{padding-top:10px}
+ canvas{height:42vw}
+ #study[data-mode=uv] #face canvas{height:52vw}
+ .bar{max-width:100%}
+ .mode button,.bar button{padding:6px 9px;font-size:13px}
+ #site{max-width:70vw;font-size:13px}
+ .small,details,footer,#status{font-size:13px}
+ .controls{gap:7px}
+}
+</style>
+<header>
+ <div class="brand"><svg width="40" height="40" viewBox="0 0 48 48" fill="none" stroke="#46e2d7" stroke-width="2.6" aria-hidden="true"><path d="M4 16C16 0 29 23 44 8M4 24C16 8 29 31 44 16M4 32C16 16 29 39 44 24M4 40C16 24 29 47 44 32"/></svg>
+ <div><div class="kicker">Surface comparisons</div><h1>Papyrus Front</h1></div></div>
+ <div class="bar">
+  <button id="prev" aria-label="Previous study">←</button>
+  <select id="site" aria-label="Study"></select>
+  <button id="next" aria-label="Next study">→</button>
+ </div>
+</header>
+<main id="study" data-mode="both">
+ <nav aria-label="Study details">
+  <div><h2 id="title">Loading local images…</h2><div class="small" id="meta"></div></div>
+  <a id="static" href="w058-L1-comparison.jpg">Open comparison sheet ↗</a>
+ </nav>
+ <div class="controls">
+  <div class="mode" aria-label="View">
+   <button data-mode="both" aria-pressed="true">Both</button>
+   <button data-mode="uv" aria-pressed="false">Unwrapped</button>
+   <button data-mode="xy" aria-pressed="false">XY only</button>
+  </div>
+  <label class="tool">Section <select id="slice"><option value="0">Center</option><option value="1">Outer</option></select></label>
+  <label class="tool"><input type="checkbox" checked id="lines"> Traces</label>
+  <label class="tool"><input type="checkbox" checked id="reference"><span class="key">Reference</span></label>
+  <div class="bar"><label for="zoom" class="small">Zoom</label><input type="range" id="zoom" min="1" max="6" step=".1" value="1"><output id="amount" for="zoom">1.0×</output><button id="reset">Reset</button></div>
+ </div>
+ <div class="methods">
+  <div class="method" id="left"><select aria-label="Left method" id="a"></select><span></span></div>
+  <div class="method" id="right"><select aria-label="Right method" id="b"></select><span></span></div>
+ </div>
+ <section id="face">
+  <div class="row line"><h3>Unwrapped CT</h3><span id="extent"></span></div>
+  <div class="columns"><canvas id="ua" tabindex="0" aria-label="Left unwrapped area"></canvas><canvas id="ub" tabindex="0" aria-label="Right unwrapped area"></canvas></div>
+ </section>
+ <section id="xy">
+  <div class="row line"><h3>Physical XY section</h3><span id="section"></span></div>
+  <div class="columns"><canvas id="xa" tabindex="0" aria-label="Left axial slice"></canvas><canvas id="xb" tabindex="0" aria-label="Right axial slice"></canvas></div>
+ </section>
+ <div id="status" role="status" aria-live="polite"></div>
+ <details>
+  <summary>How to interpret these views</summary>
+  <p>The first four studies use PHerc.0139 benchmark masks. Two are long one-sided extensions. The third fills a rectangular hole. The fourth shows a failure selected after scoring. The last three studies reuse public meshes on other scrolls to check agreement. Those reference surfaces can contain errors.</p>
+  <p>Each upper image samples the same nominal target cells on a different mesh. The visible CT intensity is the mean of samples at −2, 0 and +2 voxels relative to that mesh. All views use the same contrast transform. Cells can shift along the sheet, so positions in the upper images need not coincide in space. Black includes masked or empty scan regions.</p>
+  <p>The lower images share the same physical CT slice, crop and display range. Each colored trace marks where the corresponding mesh intersects this slice. Gold indicates the reference. Where traces coincide, the method color covers gold. Missing lines can mean a surface runs outside the displayed crop. In the upper view, only the part of the cut inside the lower crop is marked.</p>
+  <p>Center samples the middle cell of the reference patch. Outer samples 80% across and 75% down. Two sections cannot establish correctness elsewhere. Use the complete case tables alongside these examples. A textural feature is not evidence of writing on its own.</p>
+  <p>Drag either image to pan both methods in that row. You can also focus a canvas and use the arrow keys. Zoom applies to all panels. Surface bars use nominal grid spacing. XY bars use the scan voxel size.</p>
+ </details>
+</main>
+<footer>Derived from Vesuvius Challenge data · CC BY-NC 4.0 · <a href="../DATA.md">Sources and attribution</a> · <a href="../README.md">Method and results</a></footer>
+<script src="catalog.js"></script>
+<script src="viewer.js"></script>
+</html>

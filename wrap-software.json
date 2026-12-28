@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-21",
+  "status": "Original code-only package, before publication edits to metadata and documentation. Historical run only.",
+  "checks": "18 passed in 12.89s",
+  "synthetic": [
+    {
+      "steps": 1,
+      "kept": 1065,
+      "points": 1089,
+      "within_two": 1065,
+      "median_error": 0.21355438232421875,
+      "large_errors": 0
+    },
+    {
+      "steps": 2,
+      "kept": 1080,
+      "points": 1089,
+      "within_two": 1080,
+      "median_error": 0.24536895751953125,
+      "large_errors": 0
+    }
+  ],
+  "unchanged_python_sha256": {
+    "examples/synthetic.py": "7cbc77ce548685525e4557c81139e53d6e82a883d45d7d3c7e1eceffb792b629",
+    "src/papyrus_wrap/__init__.py": "e6608ad0397fd6706ddbe498214cf3214a23f21f87b48e25d68dffc97de3bd79",
+    "src/papyrus_wrap/__main__.py": "307299fda7b77d22c64cb51430ec75e5f59d78e9c948786afb3b2544fe45e4b7",
+    "src/papyrus_wrap/baseline.py": "9b64e75e7b8522fdee82a75f42d18a6a2b81ef19538515eea3ca9e3b093eef66",
+    "src/papyrus_wrap/cli.py": "76594145ba9165fabdf5d873c60f9dc88aa7d487870a37594baccbc377c7cd22",
+    "src/papyrus_wrap/mesh.py": "2f3e25dfbbe5afc9f132c457ea483f6356a543d106b159e7488f60377b846426",
+    "src/papyrus_wrap/refinement.py": "51553d42f07fe3c3ac55d4bea431b28dc442d527f38c136c02df0f0642e895eb",
+    "src/papyrus_wrap/sampling.py": "763fd29c3ebb2543d87c255b325d0789b9f0320b7acd6a0d4cd61d40aa72cc5b",
+    "src/papyrus_wrap/solver.py": "ba3a62cd7dbf98a91f9bc085976f6f735321647a614f6832b868e2d9c6c06d03",
+    "src/papyrus_wrap/validation.py": "636ba3d38eea817b36eb2742b188418ba057f852eb9aae8a533af89070e19fd5",
+    "tests/test_cli.py": "ffd37de523ac2a1f38a1d931e99c2f1d47c8911e01369c16046d79fd42a4a63f",
+    "tests/test_geometry.py": "b42279da917c0027e70f6057cde3cb79453f7ff06f1b4f49f33249125d57e214",
+    "tests/test_solver.py": "d198c9770a52dd51664cb38695d691d5b699b242ac09bd13f9719a9e6f9429ef"
+  }
+}

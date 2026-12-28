@@ -1,3 +1,11 @@
+# Scroll research collection
+
+**[Start with the release guide](RESEARCH.md)** · [Papyrus Wrap](WRAP.md) · [CT gallery](GALLERY.md) · [Measurements](BENCHMARK.md) · [Research archive](STUDIES.md)
+
+This branch adds a CPU tool for proposing a neighboring papyrus layer, its comparisons on PHerc. 139 and 1447, and a collection of research scripts. Download [Papyrus Wrap](Papyrus-Wrap-0.1.0.zip?raw=true) or the [studies](Scroll-Studies-2026.zip?raw=true) separately. Installation commands below this line apply to the earlier Papyrus Front project.
+
+---
+
 # Papyrus Front
 
 Extend a traced papyrus edge or fill a rectangular gap in a `tifxyz` surface. Start with a trusted mesh and a binary M7 surface prediction. Papyrus Front advances a connected strip of vertices, then uses a small neural network to correct its depth. Both steps run on a CPU. Known vertices stay fixed.
